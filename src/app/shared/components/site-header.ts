@@ -31,8 +31,17 @@ import { SearchBox } from './search-box';
         </nav>
 
         <div class="header-tools">
-          <button type="button" class="theme-toggle" (click)="theme.toggle()" [attr.aria-label]="theme.theme()==='dark' ? 'Switch to light theme' : 'Switch to dark theme'" [attr.aria-pressed]="theme.theme()==='light'">
-            <span aria-hidden="true">{{ theme.theme()==='dark' ? 'light' : 'dark' }}</span>
+          <button type="button" class="theme-toggle" (click)="theme.toggle()" [attr.aria-label]="theme.theme()==='dark' ? 'Switch to light mode' : 'Switch to dark mode'" [attr.title]="theme.theme()==='dark' ? 'Switch to light mode' : 'Switch to dark mode'" [attr.aria-pressed]="theme.theme()==='light'">
+            <svg *ngIf="theme.theme()==='dark'; else moonIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <ng-template #moonIcon>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </ng-template>
           </button>
         </div>
       </div>
@@ -53,7 +62,9 @@ import { SearchBox } from './search-box';
     .primary-nav a.active { color: var(--k-accent); }
     .nav-external { color: var(--k-text-muted); }
     .header-tools { display: flex; gap: 0.5rem; }
-    .theme-toggle { background: var(--k-bg-elevated); border: 1px solid var(--k-border); color: var(--k-text); border-radius: 8px; width: 38px; height: 38px; cursor: pointer; font-size: 1rem; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 0; background: var(--k-bg-elevated); border: 1px solid var(--k-border); color: var(--k-text); border-radius: 8px; width: 38px; height: 38px; cursor: pointer; }
+    .theme-toggle:hover { background: var(--k-bg-sunken); border-color: var(--k-accent); }
+    .theme-toggle:focus-visible { outline: 3px solid var(--k-focus); outline-offset: 2px; }
     .menu-toggle { display: none; background: var(--k-bg-elevated); border: 1px solid var(--k-border); border-radius: 8px; width: 40px; height: 38px; padding: 0.5rem; cursor: pointer; }
     .menu-toggle span { display: block; height: 2px; background: var(--k-text); margin: 4px 0; }
     .search-row { padding-bottom: 0.7rem; max-width: 560px; margin-left: auto; }
