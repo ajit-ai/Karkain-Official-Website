@@ -100,4 +100,4 @@ export const SDKS: SdkEntry[] = [
 
 export const SDK_FAMILIES = ['Application', 'Data', 'Database', 'Web', 'Systems', 'Desktop'];
 /** The only currently verifiable source is the organisation's repository list. */
-export const SDK_SOURCE = 'https://github.com/orgs/ajit-ai/repositories';
+export const SDK_SOURCE = 'https://github.com/ajit-ai?tab=repositories';

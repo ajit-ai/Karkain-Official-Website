@@ -68,7 +68,7 @@ export const FRAMEWORKS: FrameworkEntry[] = raw.map(([number, name, tests]) => (
 export const FRAMEWORK_COUNT = FRAMEWORKS.length;
 
 /** The only currently verifiable source is the organisation's repository list. */
-export const FRAMEWORK_SOURCE = 'https://github.com/orgs/ajit-ai/repositories';
+export const FRAMEWORK_SOURCE = 'https://github.com/ajit-ai?tab=repositories';
 
 /** Names of frameworks, alphabetical, for filtering. */
 export const FRAMEWORK_CATEGORIES = ['Framework'];

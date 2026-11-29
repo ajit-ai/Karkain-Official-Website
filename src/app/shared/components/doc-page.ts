@@ -24,7 +24,7 @@ import { Breadcrumbs, Crumb } from './breadcrumbs';
 
       <nav class="toc" *ngIf="toc.length > 1" aria-label="On this page">
         <h2>On this page</h2>
-        <ul><li *ngFor="let h of toc"><a [href]="h.id">{{ h.text }}</a></li></ul>
+        <ul><li *ngFor="let h of toc"><a [routerLink]="[]" [fragment]="h.id">{{ h.text }}</a></li></ul>
       </nav>
 
       <div class="prose doc-body">

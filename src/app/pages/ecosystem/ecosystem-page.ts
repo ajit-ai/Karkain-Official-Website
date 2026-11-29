@@ -90,7 +90,7 @@ export class EcosystemPage implements OnInit {
   appCount = APPLICATION_COUNT;
   roadmapNote = APPLICATION_ROADMAP_NOTE;
   appsRepo = APPLICATIONS_REPO;
-  repositorySource = 'https://github.com/orgs/ajit-ai/repositories';
+  repositorySource = 'https://github.com/ajit-ai?tab=repositories';
 
   private route = inject(ActivatedRoute);
   private seo = inject(SeoService);
