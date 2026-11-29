@@ -16,15 +16,15 @@ export interface IndexLogo { name: string; src: string; }
         <h1>{{ title }}</h1>
         <p class="lede">{{ lede }}</p>
       </header>
-      <div class="language-logos" *ngIf="logos.length" aria-label="Languages compared">
-        <div class="language-logo" *ngFor="let l of logos">
+      <div class="language-logos" *ngIf="logos?.length" aria-label="Languages compared">
+        <div class="language-logo" *ngFor="let l of logos ?? []">
           <img [src]="l.src" [alt]="l.name + ' logo'" width="30" height="30" loading="lazy" />
           <span>{{ l.name }}</span>
         </div>
       </div>
       <ng-content />
-      <div class="grid grid-3" *ngIf="links.length">
-        <a class="card link-card" *ngFor="let l of links" [routerLink]="l.route">
+      <div class="grid grid-3" *ngIf="links?.length">
+        <a class="card link-card" *ngFor="let l of links ?? []" [routerLink]="l.route">
           <h3>{{ l.title }}</h3>
           <p *ngIf="l.description">{{ l.description }}</p>
         </a>

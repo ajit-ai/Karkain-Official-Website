@@ -37,7 +37,7 @@ export const routes: Routes = [
     path: 'learn',
     children: [
       { path: '', loadComponent: () => import('./pages/section-index').then(m => m.SectionIndex),
-        data: { title: 'Learn', lede: 'Tutorials, examples, migration guides.', links: learnLinks, seoPath: '/learn' } },
+        data: { title: 'Learn', lede: 'Tutorials, examples, migration guides.', links: learnLinks, seoPath: '/learn', logos: [] } },
       { path: 'gallery', loadComponent: () => import('./pages/learn/gallery-page').then(m => m.GalleryPage) },
       { path: ':slug', loadComponent: () => import('./pages/doc-page-host').then(m => m.DocPageHost),
         data: { pages: LEARN_PAGES, section: 'Learn', sectionRoute: '/learn' } },
