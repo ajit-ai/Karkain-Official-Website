@@ -1,0 +1,5 @@
+﻿User-agent: *
+Allow: /
+
+# Approved canonical origin: https://ajit-ai.github.io
+Sitemap: https://ajit-ai.github.io/Karkain-Official-Website/sitemap.xml
