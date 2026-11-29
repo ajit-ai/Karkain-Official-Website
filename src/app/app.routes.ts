@@ -8,6 +8,14 @@ const langLinks = LANGUAGE_PAGES.map(p => ({ title: p.title, route: p.route!, de
 const learnLinks = LEARN_PAGES.map(p => ({ title: p.title, route: p.route!, description: p.description }));
 const compilerLinks = COMPILER_PAGES.map(p => ({ title: p.title, route: (p.route ?? `/compiler/${p.slug}`), description: p.description }));
 const docsLinks = DOC_PAGES.map(p => ({ title: p.title, route: p.route!, description: p.description }));
+const languageLogos = [
+  { name: 'Karkain', src: 'languages/karkain.svg' },
+  { name: 'Rust', src: 'languages/rust.svg' },
+  { name: 'Go', src: 'languages/go.svg' },
+  { name: 'Zig', src: 'languages/zig.svg' },
+  { name: 'Swift', src: 'languages/swift.svg' },
+  { name: 'V', src: 'languages/v.svg' },
+];
 
 export const routes: Routes = [
   { path: '', loadComponent: () => import('./pages/home/home').then(m => m.Home), title: 'Karkain - One Language. Limitless Engineering.' },
@@ -18,7 +26,7 @@ export const routes: Routes = [
     children: [
       { path: 'comparison', loadComponent: () => import('./pages/language/comparison-page').then(m => m.ComparisonPage) },
       { path: '', loadComponent: () => import('./pages/section-index').then(m => m.SectionIndex),
-        data: { title: 'Language', lede: 'Karkain language reference.', links: langLinks, seoPath: '/language' } },
+        data: { title: 'Language', lede: 'Karkain language reference.', links: langLinks, seoPath: '/language', logos: languageLogos } },
       { path: ':slug', loadComponent: () => import('./pages/doc-page-host').then(m => m.DocPageHost),
         data: { pages: LANGUAGE_PAGES, section: 'Language', sectionRoute: '/language' } },
     ],
